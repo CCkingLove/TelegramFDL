@@ -1,6 +1,5 @@
-Telegram反登录
+Telegram频繁反登录
 
-要部署在服务器请创建/www/wwwlogs/python/TelegramFDL/才能查看日志
 
 安装依赖:pip install telethon
 
