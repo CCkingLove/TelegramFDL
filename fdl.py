@@ -8,9 +8,6 @@ import logging
 import os
 from telethon import TelegramClient, errors
 
-# ============================================================
-#                        日志配置
-# ============================================================
 LOG_PATH = "/www/wwwlogs/python/TelegramFDL/error.log"
 os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
 
@@ -23,9 +20,7 @@ formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s', datef
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
-# ============================================================
-#                         配置
-# ============================================================
+#  配置
 API_ID = 123
 API_HASH = "bbb"
 
