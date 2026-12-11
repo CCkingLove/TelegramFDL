@@ -132,11 +132,11 @@ async def wait_and_report(unlock_times):
     if not unlock_times:
         return
 
-    # 找到最晚解锁时间
+    # 最晚解锁时间
     max_unlock = max(unlock_times.values())
     now = time.time()
 
-    # 首次输出所有号码剩余小时
+    # 输出所有号码剩余小时
     for phone, unlock in unlock_times.items():
         rem = unlock - now
         if rem > 0:
@@ -144,14 +144,14 @@ async def wait_and_report(unlock_times):
             if hours > 0:
                 print_lock(phone, hours)
 
-    # 计算需要等待的总秒数
+    # 需要等待的总秒数
     total_wait = max_unlock - now
     if total_wait < 0:
         total_wait = 0
 
     # 循环等待，每小时醒来一次输出剩余时间
     while total_wait > 0:
-        # 如果剩余等待时间大于1小时，则睡眠1小时
+        # 如果剩余等待时间大于1小时，则显示睡眠1小时
         if total_wait > 3600:
             await asyncio.sleep(3600)
             total_wait -= 3600
@@ -164,7 +164,7 @@ async def wait_and_report(unlock_times):
                     if hours > 0:
                         print_lock(phone, hours)
         else:
-            # 最后不足1小时，直接睡眠到解锁时刻
+            # 不足1小时，直接睡眠到解锁时刻
             await asyncio.sleep(total_wait)
             total_wait = 0
 
